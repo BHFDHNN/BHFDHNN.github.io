@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="九头身时装人体八步逐笔示范与自主跟画练习。">
+<title>九头身时装人体 · 交互绘制课堂</title>
+<link rel="stylesheet" href="style.css?v=atelier-preview1">
+</head>
+<body>
+<header class="header">
+ <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><div class="brand-kicker"><span>FASHION ILLUSTRATION</span><span class="kicker-divider"></span>时装画基础</div><h1>九头身时装人体<span class="brand-subtitle">交互绘制课堂</span></h1></div></div>
+ <div class="header-right"><span class="progress-label" id="visitedLabel">已学习 0 / 8 步</span><div class="progress-track"><div id="courseProgress"></div></div></div>
+</header>
+<main class="workspace">
+ <aside class="course-select" aria-label="选择人体绘制课程">
+  <div class="course-heading"><h2>人体类型</h2><span>FIGURE STUDIES</span></div>
+  <div class="course-tabs" role="group" aria-label="选择人体绘制课程">
+   <button type="button" class="course-tab active" data-course="geometry" aria-pressed="true"><canvas class="course-thumb" width="156" height="248" aria-hidden="true"></canvas><span class="course-name">几何结构</span></button>
+   <button type="button" class="course-tab" data-course="female" aria-pressed="false"><canvas class="course-thumb" width="156" height="248" aria-hidden="true"></canvas><span class="course-name">女模特</span></button>
+   <button type="button" class="course-tab" data-course="male" aria-pressed="false"><canvas class="course-thumb" width="156" height="248" aria-hidden="true"></canvas><span class="course-name">男模特</span></button>
+   <button type="button" class="course-tab" data-course="dynamicFemale" aria-pressed="false"><canvas class="course-thumb" width="156" height="248" aria-hidden="true"></canvas><span class="course-name">动态女模特</span></button>
+   <button type="button" class="course-tab" data-course="dynamicMale" aria-pressed="false"><canvas class="course-thumb" width="156" height="248" aria-hidden="true"></canvas><span class="course-name">动态男模特</span></button>
+  </div>
+ </aside>
+ <section class="work-area" aria-label="绘制画板">
+  <div class="board-header">
+   <div class="board-heading"><h2 id="boardTitle">绘制示范</h2><span id="boardSubtitle">观察每一笔的定位、方向与结构</span></div>
+   <div class="mode-tabs" role="group" aria-label="学习模式">
+    <button type="button" id="learn" class="mode active" aria-pressed="true"><span class="mode-icon">▷</span> 示范学习</button>
+    <button type="button" id="practice" class="mode" aria-pressed="false"><span class="mode-icon">✎</span> 跟画练习</button>
+   </div>
+  </div>
+  <select id="mobileStep" aria-label="选择绘制步骤"></select>
+  <div class="paper-frame" id="paperFrame">
+   <div class="paper-toolbar"><span class="paper-icon" aria-hidden="true">▧</span><span id="boardStatus">步骤 1 · 确定九头身比例</span><button type="button" class="icon-button zoom-button" id="zoom" aria-label="放大画板" title="放大画板">⛶</button></div>
+   <div class="canvas-wrap"><canvas id="figure" width="1180" height="1030" aria-label="九头身人体的分步动画绘制画板"></canvas></div>
+   <div id="practiceHint" class="practice-hint" hidden>在画板上按住鼠标或手指绘制。各课程、各步骤的练习会单独保留。</div>
+  </div>
+  <div class="playback" id="playback">
+   <div class="control-main">
+    <button id="prev" class="secondary" aria-label="上一步">上一步</button>
+    <button id="play" class="primary play-button"><span id="playIcon">▷</span><span id="playText">播放</span></button>
+    <button id="replay" class="secondary small" aria-label="重新播放">↻ 重播</button>
+    <button id="next" class="secondary next">下一步</button>
+   </div>
+   <div class="seek-row"><span id="time" class="time-label">0:00 / 0:09</span><input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="绘制进度"><label class="speed-label" for="speed">速度</label><select id="speed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+  </div>
+  <div class="practice-controls" id="practiceControls" hidden>
+   <div class="practice-row"><div class="tool-group"><button id="pen" class="tool active" aria-pressed="true">✎ 铅笔</button><button id="eraser" class="tool" aria-pressed="false">擦除</button></div><div class="swatches" aria-label="笔迹颜色"><button class="swatch selected" data-color="#4d4e52" style="--swatch:#4d4e52" aria-label="石墨灰" aria-pressed="true"></button><button class="swatch" data-color="#a03e37" style="--swatch:#a03e37" aria-label="辅助线红" aria-pressed="false"></button></div><label for="width">笔宽 <select id="width"><option value="2">细</option><option value="4" selected>中</option><option value="7">粗</option></select></label></div>
+   <div class="practice-row action-row"><label class="toggle-label"><input type="checkbox" id="ghost" checked><span>显示本步参考线</span></label><div class="tool-group"><button id="undo" class="secondary">撤销</button><button id="clear" class="secondary">清空</button><button id="save" class="primary">保存练习图</button></div></div>
+  </div>
+ </section>
+ <aside class="sidebar" aria-label="课程大纲">
+  <div class="lesson-box">
+   <span class="eyebrow" id="stepCount">步骤 01 / 08</span>
+   <h2 id="lessonTitle">确定九头身比例</h2>
+   <ul id="lessonDescription"></ul>
+   <button type="button" class="secondary hand-detail-button" id="showHandDetail" hidden>查看手部局部放大</button>
+  </div>
+  <div class="outline-head"><h2>学习步骤</h2><button type="button" id="showAll" class="text-button">查看完成图</button></div>
+  <nav id="stepList" class="step-list" aria-label="选择绘制步骤"></nav>
+ </aside>
+</main>
+<dialog id="completeDialog" aria-label="九头身人体完成图"><div class="dialog-header"><h2 id="completeTitle">九头身人体完成图</h2><div class="dialog-actions"><button type="button" class="secondary" id="compareReference" aria-pressed="false" hidden>原稿对照</button><button id="closeDialog" class="secondary">关闭</button></div></div><canvas id="completeCanvas" width="1180" height="1030"></canvas></dialog>
+<dialog id="handDialog" aria-labelledby="handDetailTitle"><div class="dialog-header"><h2 id="handDetailTitle">手部局部放大</h2><button type="button" id="closeHandDetail" class="secondary">关闭</button></div><canvas id="handCanvas" width="720" height="590" aria-label="当前模特两侧手腕与手指的放大线稿"></canvas></dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<script src="figure-data.js?v=20261227-models"></script>
+<script src="model-data.js?v=20261227-reference3"></script>
+<script src="dynamic-data.js?v=20261227-left-hand8"></script>
+<script src="app.js?v=atelier-preview1"></script>
+</body>
+</html>
